@@ -1,3 +1,14 @@
+## Intuition
+1. Finishing the reviews two times in a row masters a character, if there is an incorrect answer, the bar should be lifted one by one up to a certain limit (`MAX_IN_A_ROW_REQUIRED`)
+2. The two fields of a single character are separated
+3. There need to be some kinds of spaced-repetition, which means:
+  i. one character shouldn't be reviewed too soon after it is learned
+  ii. the more times one character is learned, the longer should be its interval of learning
+this is done through the `weighted_duration` and reviewing the field of the character with the longest `weighted_duration`
+4. There shouldn't be too many or too few characters that are learned at the same time. This is done through keeping the number of in progress (reviewable) characters in the range [`MIN_UC_IN_PROGRESS_CNT`, `MAX_UC_IN_PROGRESS_CNT`], and tuning `LEARN_PROB`
+
+below will introduce the details
+
 ## Constants (to be tuned):
 ``` python
 DEFAULT_IN_A_ROW_REQUIRED = 2
