@@ -40,7 +40,7 @@ Each character has two variables to itself:
 ### state 1: Transition  
 if all characters are mastered, goto **Finish**  
 if (no learnable character) or (there are >= `MAX_UC_IN_PROGRESS_CNT` reviewable character): goto **Test_review**  
-if (there are <= `MAX_UC_IN_PROGRESS_CNT`): goto **Learn**  
+if (there are <= `MIN_UC_IN_PROGRESS_CNT`): goto **Learn**  
 otherwise, goto **Learn** with probability `LEARN_PROB`, goto **Test_review** with probability `1 - LEARN_PROB`  
 
 ### State 2: Learn  
