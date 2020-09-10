@@ -24,10 +24,10 @@ CELERYD_GROUP="celery"
 CELERY_CREATE_DIRS=1
 ```
 
-4. make the log files writable
+4. make the log file folders writable
 ``` shell script
-sudo chmod 777 /var/log/celery/%n%I.log
-sudo chmod 777 /var/run/celery/%n.pid
+sudo chmod 777 /var/log/celery/
+sudo chmod 777 /var/run/celery/
 ```
 
 5. create user celery with group celery
