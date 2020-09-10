@@ -24,8 +24,10 @@ CELERYD_GROUP="celery"
 CELERY_CREATE_DIRS=1
 ```
 
-4. make the log file folders writable
+4. create the log file folders, and make them writable
 ``` shell script
+sudo mkdir /var/log/celery/
+sudo mkdir /var/run/celery/
 sudo chmod 777 /var/log/celery/
 sudo chmod 777 /var/run/celery/
 ```
