@@ -1,24 +1,41 @@
-Install Redis (for celery progress bar)
-https://pythad.github.io/articles/2016-12/how-to-run-celery-as-a-daemon-in-production
+1. Install and start Redis
 ``` shell script
-sudo apt-get install redis
-sudo groupadd celery
-sudo useradd -g celery celery
+sudo apt install redis
+redis-server --daemonize yes
 ```
-`sudo vi /etc/init.d/celeryd` create this file with the content copied from https://raw.githubusercontent.com/celery/celery/master/extra/generic-init.d/celeryd
-`sudo vi /etc/default/celeryd`
+
+2. (needs sudo) create file `/etc/init.d/celeryd` with content copied from <https://raw.githubusercontent.com/celery/celery/master/extra/generic-init.d/celeryd>, also set permissions like this:
 ```
-CELERYD_NODES="jiezi_celery_node"
-CELERY_BIN="/home/chenyx/miniconda3/envs/jiezi/bin/celery"
+sudo chmod 755 /etc/init.d/celeryd
+sudo chown root:root /etc/init.d/celeryd
+```
+
+3. (needs sudo) create file `/etc/default/celeryd` with this content:
+```
+CELERYD_NODES="worker1"
+CELERY_BIN="/home/chenyx/.conda/envs/jiezi/bin/celery" # find out with command "which celery" with your conda env activated
 CELERY_APP="jiezi"
-CELERYD_CHDIR="/media/share/jiezi/"
+CELERYD_CHDIR="/home/chenyx/jiezi" # change to the path of your project root folder
 CELERYD_OPTS="--concurrency=1"
 CELERYD_LOG_FILE="/var/log/celery/%n%I.log"
 CELERYD_PID_FILE="/var/run/celery/%n.pid"
 CELERYD_USER="celery"
 CELERYD_GROUP="celery"
 CELERY_CREATE_DIRS=1
-sudo chown celery:celery /var/log/celery
-sudo chown celery:celery /var/run/celery
-sudo /etc/init.d/celeryd start
+```
+
+4. make the log files writable
+``` shell script
+sudo chmod 777 /var/log/celery/%n%I.log
+sudo chmod 777 /var/run/celery/%n.pid
+```
+
+5. create user celery with group celery
+``` shell script
+sudo groupadd celery
+sudo useradd -g celery celery
+```
+6. start celeryd
+``` shell script
+sudo /etc/init.d/celeryd start # may change start to stop/restart
 ```
