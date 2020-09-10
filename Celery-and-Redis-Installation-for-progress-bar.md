@@ -25,6 +25,7 @@ CELERY_CREATE_DIRS=1
 ```
 
 4. create the log file folders, and make them writable
+*if you encounter [Errno 13] Permission denied, check this step, also check your media folder is writable to other users*
 ``` shell script
 sudo mkdir /var/log/celery/
 sudo mkdir /var/run/celery/
