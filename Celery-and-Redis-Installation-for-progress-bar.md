@@ -19,8 +19,8 @@ CELERYD_CHDIR="/home/chenyx/jiezi" # change to the path of your project root fol
 CELERYD_OPTS="--concurrency=1"
 CELERYD_LOG_FILE="/var/log/celery/%n%I.log"
 CELERYD_PID_FILE="/var/run/celery/%n.pid"
-CELERYD_USER="celery"
-CELERYD_GROUP="celery"
+CELERYD_USER="chenyx" # change to your user running django server, while it is recommended to use a separate user, doing such creates tons of permission errors
+CELERYD_GROUP="chenyx" # same as last line
 CELERY_CREATE_DIRS=1
 ```
 
@@ -33,12 +33,7 @@ sudo chmod 777 /var/log/celery/
 sudo chmod 777 /var/run/celery/
 ```
 
-5. create user celery with group celery
-``` shell script
-sudo groupadd celery
-sudo useradd -g celery celery
-```
-6. start celeryd
+5. start celeryd
 ``` shell script
 sudo /etc/init.d/celeryd start # may change start to stop/restart
 ```
