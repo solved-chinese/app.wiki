@@ -1,16 +1,28 @@
+In our project, Celery is used to run time-consuming tasks asynchronously in the background, i.e. pulling from GDrive the stroke_order_image and mnemonic_images, which takes more than ten minutes. Redis is required as a broker between Django and Celery.
+
 1. Install and start Redis
 ``` shell script
 sudo apt install redis
 redis-server --daemonize yes
 ```
 
-2. (needs sudo) create file `/etc/init.d/celeryd` with content copied from <https://raw.githubusercontent.com/celery/celery/master/extra/generic-init.d/celeryd>, also set permissions like this:
+2. go to project root folder and start celery (remember to activate jiezi conda env)
+``` shell script
+celery -A jiezi worker --concurrency=1
+```
+
+Normally in development settings, manually running celery each time you need it suffices.  
+-------------------------------------------------------------------------------
+To run celery as a daemon on development server, we need celeryd.
+__Below is celeryd set up, which is only required for the server or if you are interested. To use celeryd, you DON'T execute step 2__
+
+3. (needs sudo) create file `/etc/init.d/celeryd` with content copied from <https://raw.githubusercontent.com/celery/celery/master/extra/generic-init.d/celeryd>, also set permissions like this:
 ```
 sudo chmod 755 /etc/init.d/celeryd
 sudo chown root:root /etc/init.d/celeryd
 ```
 
-3. (needs sudo) create file `/etc/default/celeryd` with this content:
+4. (needs sudo) create file `/etc/default/celeryd` with this content:
 ```
 CELERYD_NODES="worker1"
 CELERY_BIN="/home/chenyx/.conda/envs/jiezi/bin/celery" # find out with command "which celery" with your conda env activated
@@ -24,7 +36,7 @@ CELERYD_GROUP="chenyx" # same as last line
 CELERY_CREATE_DIRS=1
 ```
 
-4. create the log file folders, and make them writable  
+5. create the log file folders, and make them writable  
 *if you encounter [Errno 13] Permission denied in progress bar, check this step, also check your media folder is writable to other users*
 ``` shell script
 sudo mkdir /var/log/celery/
@@ -33,7 +45,7 @@ sudo chmod 777 /var/log/celery/
 sudo chmod 777 /var/run/celery/
 ```
 
-5. start celeryd
+6. start celeryd
 ``` shell script
 sudo /etc/init.d/celeryd start # may change start to stop/restart
 ```
