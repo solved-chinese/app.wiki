@@ -1,11 +1,22 @@
 In our project, Celery is used to run time-consuming tasks asynchronously in the background, i.e. pulling from GDrive the stroke_order_image and mnemonic_images, which takes more than ten minutes. Redis is required as a broker between Django and Celery.
 
 1. Install and start Redis
+### Ubuntu
 ``` shell script
 sudo apt install redis
 redis-server --daemonize yes
 ```
+### macOS
+``` shell script
+brew install redis
+brew services start redis 
+```
+This will automatically launch redis on start
 
+Alternatively, you can launch it manually after `brew install`
+``` shell script
+redis-server /usr/local/etc/redis.conf
+```
 2. go to project root folder and start celery (remember to activate jiezi conda env)
 ``` shell script
 celery -A jiezi worker --concurrency=1
